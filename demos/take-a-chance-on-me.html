@@ -147,6 +147,11 @@
             font-family: inherit;
         }
 
+        /* No up and down arrows in the number boxes: the app has none */
+        input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
         /* Number box */
         .number-box {
             display: flex;
