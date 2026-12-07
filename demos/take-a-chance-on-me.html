@@ -147,34 +147,16 @@
             font-family: inherit;
         }
 
-        /* Stepper controls */
-        .stepper-container {
+        /* Number box */
+        .number-box {
             display: flex;
             align-items: center;
             gap: 0;
             width: 100%;
         }
 
-        .stepper-btn {
-            width: 50px;
-            height: 56px;
-            font-size: 28px;
-            font-weight: 600;
-            color: white;
-            background: rgba(255, 255, 255, 0.2);
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.15s;
-        }
-
-        .stepper-btn:hover { background: rgba(255, 255, 255, 0.35); }
-        .stepper-btn:active { background: rgba(255, 255, 255, 0.45); }
-        .stepper-btn.minus { border-radius: 12px 0 0 12px; }
-        .stepper-btn.plus { border-radius: 0 12px 12px 0; }
-
-        .stepper-container .number-input {
-            border-radius: 0;
+        .number-box .number-input {
+            border-radius: 12px;
             flex: 1;
         }
 
@@ -424,10 +406,8 @@
 
                 <div class="input-section">
                     <div class="input-label">Maximum Number</div>
-                    <div class="stepper-container">
-                        <button class="stepper-btn minus" id="stepperMinus">−</button>
+                    <div class="number-box">
                         <input type="number" id="maxInput" class="number-input" value="100" min="1" max="100" inputmode="numeric">
-                        <button class="stepper-btn plus" id="stepperPlus">+</button>
                     </div>
                     <div class="range-text" id="rangeText">Range: 1 to 100</div>
                 </div>
@@ -511,21 +491,6 @@
         }
 
         maxInput.addEventListener('input', updateRange);
-
-        // Stepper buttons
-        document.getElementById('stepperMinus').addEventListener('click', () => {
-            let val = parseInt(maxInput.value) || 1;
-            val = Math.max(1, val - 1);
-            maxInput.value = val;
-            updateRange();
-        });
-
-        document.getElementById('stepperPlus').addEventListener('click', () => {
-            let val = parseInt(maxInput.value) || 1;
-            val = Math.min(100, val + 1);
-            maxInput.value = val;
-            updateRange();
-        });
 
         generateBtn.addEventListener('click', () => {
             let max = parseInt(maxInput.value);
